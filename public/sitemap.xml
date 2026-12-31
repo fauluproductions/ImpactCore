@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://horizoncommunity.example/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://horizoncommunity.example/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/about/our-story</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/about/mission-vision</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/about/leadership</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/about/governance</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/about/locations</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/education</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/livelihoods</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/women-empowerment</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/youth-development</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/health</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/programmes/humanitarian-assistance</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/impact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/news</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/events</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/donate</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://horizoncommunity.example/volunteer</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/partners</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/sponsor</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://horizoncommunity.example/careers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/resources/annual-reports</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/resources/publications</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/policies</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://horizoncommunity.example/safeguarding</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://horizoncommunity.example/report-concern</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

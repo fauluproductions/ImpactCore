@@ -1,0 +1,6 @@
+{
+  "name": "ImpactCore — NGO & CBO Website Template",
+  "description": "Reusable nonprofit website and administration platform developed by Olivier De Pro Digital Marketing Agency, demonstrated with Horizon Community Initiative.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

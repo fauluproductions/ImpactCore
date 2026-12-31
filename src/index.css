@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #102B46;
+  --brand-secondary: #16856B;
+  --brand-accent: #F4B942;
+  --surface-white: #FFFFFF;
+  --surface-canvas: #F5F7FA;
+  --text-primary: #102B46;
+  --text-muted: #475569;
+  --border-subtle: rgba(16, 43, 70, 0.12);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background-color: var(--surface-canvas);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

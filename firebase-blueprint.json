@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Central organisation branding, contact, navigation, donation methods, footer, and SEO settings.",
+      "type": "object",
+      "properties": {
+        "orgName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "orgAbbreviation": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "demoNotice": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "faviconUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "secondaryColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "maxLength": 7 },
+        "typographyPreset": { "type": "string", "enum": ["editorial", "modern", "classic"] },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 60 },
+        "physicalAddress": { "type": "string", "maxLength": 240 },
+        "officeHours": { "type": "string", "maxLength": 120 },
+        "registrationLabel": { "type": "string", "maxLength": 200 },
+        "calendlyUrl": { "type": "string", "maxLength": 300 },
+        "socialFacebook": { "type": "string", "maxLength": 300 },
+        "socialLinkedIn": { "type": "string", "maxLength": 300 },
+        "socialX": { "type": "string", "maxLength": 300 },
+        "socialInstagram": { "type": "string", "maxLength": 300 },
+        "socialYouTube": { "type": "string", "maxLength": 300 },
+        "footerSummary": { "type": "string", "maxLength": 400 },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "mpesaPaybill": { "type": "string", "maxLength": 120 },
+        "bankDetails": { "type": "string", "maxLength": 400 },
+        "paypalEmail": { "type": "string", "maxLength": 160 },
+        "paymentsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orgName", "orgAbbreviation", "primaryColor", "secondaryColor", "accentColor", "typographyPreset", "paymentsEnabled", "updatedAt"]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Core community programme with editable detail content.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9\\-]+$", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 320 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "objectives": { "type": "string", "maxLength": 1500 },
+        "location": { "type": "string", "maxLength": 160 },
+        "beneficiariesLabel": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "featured": { "type": "boolean" },
+        "order": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "summary", "description", "status", "featured", "order", "isDemo", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "News article or blog publication.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9\\-]+$", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 60 },
+        "excerpt": { "type": "string", "maxLength": 360 },
+        "body": { "type": "string", "maxLength": 6000 },
+        "author": { "type": "string", "maxLength": 100 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "publishedDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "excerpt", "body", "author", "publishedDate", "status", "isDemo", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Community event or workshop.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "dateLabel": { "type": "string", "maxLength": 60 },
+        "location": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "registrationUrl": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "dateLabel", "location", "description", "status", "isDemo", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Leadership, staff, or governance board member.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 120 },
+        "group": { "type": "string", "enum": ["leadership", "board", "operations"] },
+        "bio": { "type": "string", "maxLength": 800 },
+        "order": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "roleTitle", "group", "bio", "order", "active", "isDemo", "updatedAt"]
+    },
+    "Partner": {
+      "title": "Partner",
+      "description": "Partner organisation (demo entries clearly labelled).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "sector": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 400 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "order": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sector", "description", "order", "isDemo", "updatedAt"]
+    },
+    "Indicator": {
+      "title": "Indicator",
+      "description": "Monitoring, evaluation, and impact indicator.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "value": { "type": "string", "maxLength": 40 },
+        "timeframe": { "type": "string", "maxLength": 80 },
+        "context": { "type": "string", "maxLength": 280 },
+        "category": { "type": "string", "maxLength": 60 },
+        "order": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "value", "timeframe", "context", "category", "order", "isDemo", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Publication, annual report, impact report, or governance document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "year": { "type": "string", "maxLength": 10 },
+        "fileFormat": { "type": "string", "maxLength": 20 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
+        "visibility": { "type": "string", "enum": ["public", "internal"] },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "year", "fileFormat", "summary", "visibility", "isDemo", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Community or partner quote (demo entries clearly labelled).",
+      "type": "object",
+      "properties": {
+        "quote": { "type": "string", "minLength": 10, "maxLength": 600 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "roleLabel": { "type": "string", "maxLength": 140 },
+        "organisation": { "type": "string", "maxLength": 140 },
+        "approved": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quote", "authorName", "roleLabel", "organisation", "approved", "isDemo", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Media library metadata entry (external/app asset URL, never base64).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "url": { "type": "string", "maxLength": 500 },
+        "altText": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "altText", "category", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form submission.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "archived"] },
+        "honeypot": { "type": "string", "maxLength": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "message", "status", "honeypot", "createdAt"]
+    },
+    "VolunteerApplication": {
+      "title": "VolunteerApplication",
+      "description": "Public volunteer application submission.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "programmeArea": { "type": "string", "maxLength": 100 },
+        "availability": { "type": "string", "maxLength": 80 },
+        "experience": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "shortlisted", "archived"] },
+        "honeypot": { "type": "string", "maxLength": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "programmeArea", "availability", "experience", "status", "honeypot", "createdAt"]
+    },
+    "SponsorshipEnquiry": {
+      "title": "SponsorshipEnquiry",
+      "description": "Partnership or programme sponsorship enquiry.",
+      "type": "object",
+      "properties": {
+        "organisationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "enquiryType": { "type": "string", "enum": ["sponsorship", "partnership", "in_kind"] },
+        "programmeInterest": { "type": "string", "maxLength": 140 },
+        "details": { "type": "string", "minLength": 10, "maxLength": 2500 },
+        "status": { "type": "string", "enum": ["new", "in_discussion", "closed"] },
+        "honeypot": { "type": "string", "maxLength": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["organisationName", "contactName", "email", "enquiryType", "details", "status", "honeypot", "createdAt"]
+    },
+    "DonationPledge": {
+      "title": "DonationPledge",
+      "description": "Recorded donation pledge or manual intent. Live payment processing is disabled.",
+      "type": "object",
+      "properties": {
+        "donorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "method": { "type": "string", "enum": ["mpesa", "bank_transfer", "paypal", "sponsorship", "in_kind"] },
+        "currency": { "type": "string", "maxLength": 10 },
+        "amount": { "type": "number" },
+        "programmeDesignation": { "type": "string", "maxLength": 140 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["awaiting_integration", "pledged_unverified", "verified_manual", "archived"] },
+        "honeypot": { "type": "string", "maxLength": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donorName", "email", "method", "currency", "amount", "status", "honeypot", "createdAt"]
+    },
+    "ComplaintFeedback": {
+      "title": "ComplaintFeedback",
+      "description": "Confidential safeguarding, complaints, or community feedback record.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["feedback", "complaint", "safeguarding", "whistleblowing"] },
+        "anonymous": { "type": "boolean" },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "reporterContact": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["new", "under_review", "resolved"] },
+        "honeypot": { "type": "string", "maxLength": 0 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "anonymous", "description", "status", "honeypot", "createdAt"]
+    },
+    "RoleAssignment": {
+      "title": "RoleAssignment",
+      "description": "Role-based access assignment for admin portal staff.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "editor", "viewer"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "active", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 80 },
+        "resourceType": { "type": "string", "maxLength": 80 },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "resourceType", "resourceId", "summary", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": { "schema": "SiteSettings", "description": "Singleton site settings document at /settings/site." },
+    "/programmes/{programmeId}": { "schema": "Programme", "description": "Publicly visible published programmes." },
+    "/posts/{postId}": { "schema": "Post", "description": "News and blog articles." },
+    "/events/{eventId}": { "schema": "Event", "description": "Upcoming community events." },
+    "/team/{memberId}": { "schema": "TeamMember", "description": "Leadership and board profiles." },
+    "/partners/{partnerId}": { "schema": "Partner", "description": "Partner organisations." },
+    "/indicators/{indicatorId}": { "schema": "Indicator", "description": "Impact and M&E indicators." },
+    "/documents/{documentId}": { "schema": "DocumentRecord", "description": "Reports, publications, and governance policies." },
+    "/testimonials/{testimonialId}": { "schema": "Testimonial", "description": "Approved demonstration testimonials." },
+    "/media/{mediaId}": { "schema": "MediaAsset", "description": "Media library catalog." },
+    "/contact_messages/{messageId}": { "schema": "ContactMessage", "description": "Private contact submissions." },
+    "/volunteer_applications/{appId}": { "schema": "VolunteerApplication", "description": "Private volunteer applications." },
+    "/sponsorship_enquiries/{enquiryId}": { "schema": "SponsorshipEnquiry", "description": "Private sponsorship enquiries." },
+    "/donation_pledges/{pledgeId}": { "schema": "DonationPledge", "description": "Private donation pledges (no live payment capture)." },
+    "/complaints_feedback/{itemId}": { "schema": "ComplaintFeedback", "description": "Confidential safeguarding and feedback logs." },
+    "/roles/{uid}": { "schema": "RoleAssignment", "description": "User role assignments for RBAC." },
+    "/audit_logs/{logId}": { "schema": "AuditLog", "description": "Immutable administrative audit logs." }
+  }
+}
